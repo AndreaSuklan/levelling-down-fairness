@@ -1,0 +1,9 @@
+numpy
+pandas
+scipy
+scikit-learn
+fairlearn==0.15.0
+aif360==0.6.1
+joblib
+matplotlib
+torch
