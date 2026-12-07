@@ -14,7 +14,8 @@ from data import LOADERS
 from methods import METHODS, NotSupported
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TIMEOUT = 1200  # seconds per run
+TIMEOUT = 1200  # seconds per run; needs SIGALRM (not available on Windows)
+HAS_ALARM = hasattr(signal, "SIGALRM")
 
 
 class Timeout(Exception):
@@ -54,7 +55,8 @@ def one_run(ds_name, setting, seed, method):
     base = dict(dataset=ds_name, setting=setting, seed=seed, method=method, family=family, impl=impl,
                 n_groups=len(np.unique(g)))
     t0 = time.time()
-    signal.signal(signal.SIGALRM, _alarm); signal.alarm(TIMEOUT)
+    if HAS_ALARM:
+        signal.signal(signal.SIGALRM, _alarm); signal.alarm(TIMEOUT)
     try:
         yhat = np.asarray(fn(Xtr, ytr, gtr, Xte, gte, ctx)).astype(int)
         status, err = "ok", ""
@@ -66,7 +68,8 @@ def one_run(ds_name, setting, seed, method):
         status, err, yhat = "error", f"{type(e).__name__}: {e}"[:300], None
         traceback.print_exc()
     finally:
-        signal.alarm(0)
+        if HAS_ALARM:
+            signal.alarm(0)
     base.update(status=status, error=err, runtime=round(time.time() - t0, 2),
                 collapsed=ctx["log"].get("collapsed_to_binary", False),
                 dropped=";".join(ctx["log"].get("dropped", [])))

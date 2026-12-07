@@ -8,11 +8,19 @@ Each loader returns a dict with
   priv    : privileged group of s_bin (binary-only methods use it)
 """
 import os
+import sys
 import numpy as np
 import pandas as pd
 
 URL = "https://raw.githubusercontent.com/algofairness/fairness-comparison/master/fairness/data/raw/"
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+
+
+def read_result(path, cmd):
+    """Read a results CSV, or exit with the command that creates it."""
+    if not os.path.exists(path):
+        sys.exit(f"{os.path.relpath(path)} not found: run `{cmd}` first.")
+    return pd.read_csv(path)
 
 
 def _read(name):

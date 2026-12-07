@@ -11,6 +11,7 @@ Methods that both studies ran:
 """
 import os
 import pandas as pd
+from data import read_result
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
@@ -22,8 +23,8 @@ LABEL = {"levelling down": "down", "levelling up": "up", "mixed": "mixed",
 
 
 def main():
-    repro = pd.read_csv(os.path.join(RES, "summary.csv"))
-    theirs = pd.read_csv(os.path.join(RES, "friedler_minfair.csv"))
+    repro = read_result(os.path.join(RES, "summary.csv"), "python analyse.py")
+    theirs = read_result(os.path.join(RES, "friedler_minfair.csv"), "python friedler_compare.py")
     rows = []
     for setting in ("binary", "multi"):
         for ds in ("adult", "compas", "german"):
@@ -47,7 +48,7 @@ def main():
 def markdown(out):
     f = lambda v, pp=False: "" if pd.isna(v) else (f"{v * 100:+.1f}" if pp else f"{v:.3f}")
     lines = ["| Groups | Dataset | Method | Accuracy (F / R) | Min TPR (F / R) "
-             "| Δ min TPR, pp (F / R) | Label (F / R) |", "|" + " --- |" * 7]
+             "| Change in min TPR, pp (F / R) | Label (F / R) |", "|" + " --- |" * 7]
     for _, r in out.iterrows():
         lines.append(f"| {'2' if r.setting == 'binary' else '3+'} | {r.dataset} | {r.method} "
                      f"| {f(r.acc_theirs)} / {f(r.acc_repro)} | {f(r.min_tpr_theirs)} / {f(r.min_tpr_repro)} "

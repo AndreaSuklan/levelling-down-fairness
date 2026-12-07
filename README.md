@@ -156,7 +156,7 @@ A possible extension of prejudice remover: Kamishima's penalty is a mutual infor
 
 ## How to run
 
-Tested with Python 3.13.
+Tested with Python 3.13. The 20-minute limit per run uses `SIGALRM`, so it applies on Linux and macOS only; no run in the reported results came close to it (longest about 80 s).
 
 ```bash
 pip install -r requirements.txt

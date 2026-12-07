@@ -4,6 +4,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
+from data import read_result
 from methods import METHODS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -113,8 +114,8 @@ def friedler_levelling(fr):
 
 
 if __name__ == "__main__":
-    summary = pd.read_csv(os.path.join(RES, "summary.csv"))
+    summary = read_result(os.path.join(RES, "summary.csv"), "python analyse.py")
     levelling(summary)
     tradeoff(summary)
-    friedler_levelling(pd.read_csv(os.path.join(RES, "friedler_minfair.csv")))
+    friedler_levelling(read_result(os.path.join(RES, "friedler_minfair.csv"), "python friedler_compare.py"))
     print("figures written")

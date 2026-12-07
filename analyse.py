@@ -10,6 +10,7 @@ import os
 import numpy as np
 import pandas as pd
 from scipy import stats
+from data import read_result
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, "results")
@@ -27,7 +28,7 @@ def ci(x):
 
 
 def main(path=os.path.join(RES, "raw.csv")):
-    raw = pd.read_csv(path)
+    raw = read_result(path, "python run.py")
     key = ["dataset", "setting", "method"]
 
     support = (raw.drop_duplicates(key + ["seed"])
