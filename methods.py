@@ -6,12 +6,18 @@ Xtr/Xte are standardised numpy arrays, gtr/gte are group labels (strings).
 ctx carries the privileged group, the random seed and the feature names.
 NotSupported is raised when a method cannot handle the given groups.
 """
+import logging
+import os
 import warnings
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 
+# Hide expected library warnings (deprecations, convergence); errors are still reported
 warnings.filterwarnings("ignore")
+os.environ.setdefault("PYTHONWARNINGS", "ignore")  # prejudice remover trains in a subprocess
+# AIF360 logs a notice for each optional dependency it cannot import (TensorFlow, inFairness)
+logging.getLogger().addFilter(lambda r: "will be unavailable" not in r.getMessage())
 
 
 class NotSupported(Exception):
